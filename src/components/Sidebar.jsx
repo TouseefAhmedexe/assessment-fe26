@@ -27,12 +27,33 @@ export default function Sidebar({ open, onClose }) {
       )}
 
       <aside
-        className={`fixed top-0 left-0 z-30 h-full w-60 flex flex-col bg-[var(--bg-sidebar)] text-slate-100 transition-transform duration-200 lg:translate-x-0 lg:static lg:z-auto ${
-          open ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        style={{
+          width: '240px',
+          flexShrink: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100%',
+          backgroundColor: 'var(--bg-sidebar)',
+          color: '#f1f5f9',
+        }}
+        className={`
+          fixed top-0 left-0 z-30
+          lg:static lg:z-auto lg:translate-x-0
+          transition-transform duration-200
+          ${open ? 'translate-x-0' : '-translate-x-full'}
+        `}
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-700">
-          <span className="text-lg font-bold tracking-tight text-white">
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '1rem 1.25rem',
+            borderBottom: '1px solid #334155',
+            flexShrink: 0,
+          }}
+        >
+          <span style={{ fontSize: '1.1rem', fontWeight: 700, color: '#fff', letterSpacing: '-0.01em' }}>
             AdminPanel
           </span>
           <button
@@ -45,8 +66,11 @@ export default function Sidebar({ open, onClose }) {
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-4 px-3" aria-label="Main navigation">
-          <ul className="flex flex-col gap-1">
+        <nav
+          style={{ flex: 1, overflowY: 'auto', padding: '1rem 0.75rem' }}
+          aria-label="Main navigation"
+        >
+          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
             {NAV_LINKS.map(({ label, path, icon }) => {
               const Icon = ICONS[icon]
               return (
@@ -72,7 +96,15 @@ export default function Sidebar({ open, onClose }) {
           </ul>
         </nav>
 
-        <div className="px-5 py-4 border-t border-slate-700 text-xs text-slate-500">
+        <div
+          style={{
+            padding: '1rem 1.25rem',
+            borderTop: '1px solid #334155',
+            fontSize: '0.75rem',
+            color: '#64748b',
+            flexShrink: 0,
+          }}
+        >
           v1.0.0
         </div>
       </aside>

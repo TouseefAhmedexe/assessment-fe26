@@ -38,21 +38,21 @@
   --warning: #f59e0b;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
 }
 
 body {
   background-color: var(--bg-base);
   color: var(--text-primary);
   font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow: hidden;
 }
 
 :focus-visible {

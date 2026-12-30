@@ -86,7 +86,7 @@ export default function Employees() {
 
       <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)]">
         <div className="flex flex-wrap gap-3 p-4 border-b border-[var(--border-color)]">
-          <div className="relative flex-1 min-w-48">
+          <div className="relative flex-1" style={{ minWidth: '180px' }}>
             <Search
               size={16}
               className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
@@ -150,12 +150,12 @@ export default function Employees() {
                     key={emp.id}
                     className="border-b border-[var(--border-color)] last:border-0 hover:bg-[var(--bg-surface-alt)] transition-colors"
                   >
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
+                    <td className="px-4 py-3" style={{ maxWidth: '220px' }}>
+                      <div className="flex items-center gap-3" style={{ minWidth: 0 }}>
                         <Avatar name={emp.name} size="sm" />
-                        <div className="min-w-0">
-                          <p className="font-medium text-[var(--text-primary)] truncate">{emp.name}</p>
-                          <p className="text-xs text-[var(--text-muted)] truncate">{emp.email}</p>
+                        <div style={{ minWidth: 0, overflow: 'hidden' }}>
+                          <p className="font-medium text-[var(--text-primary)]" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{emp.name}</p>
+                          <p className="text-xs text-[var(--text-muted)]" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{emp.email}</p>
                         </div>
                       </div>
                     </td>

@@ -6,7 +6,21 @@ export default function TopNav({ onMenuClick }) {
   const { theme, toggleTheme } = useTheme()
 
   return (
-    <header className="sticky top-0 z-10 flex items-center justify-between gap-4 px-4 py-3 bg-[var(--bg-surface)] border-b border-[var(--border-color)]">
+    <header
+      style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 10,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: '1rem',
+        padding: '0.625rem 1rem',
+        backgroundColor: 'var(--bg-surface)',
+        borderBottom: '1px solid var(--border-color)',
+        flexShrink: 0,
+      }}
+    >
       <button
         type="button"
         onClick={onMenuClick}
@@ -20,7 +34,7 @@ export default function TopNav({ onMenuClick }) {
         AdminPanel
       </span>
 
-      <div className="flex items-center gap-2 ml-auto">
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginLeft: 'auto' }}>
         <button
           type="button"
           onClick={toggleTheme}
@@ -38,9 +52,20 @@ export default function TopNav({ onMenuClick }) {
           <Bell size={18} />
         </button>
 
-        <div className="flex items-center gap-2 pl-2 border-l border-[var(--border-color)]">
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            paddingLeft: '0.5rem',
+            borderLeft: '1px solid var(--border-color)',
+          }}
+        >
           <Avatar name="Touseef Ahmed" size="sm" />
-          <span className="hidden sm:block text-sm font-medium text-[var(--text-primary)]">
+          <span
+            className="hidden sm:block text-sm font-medium"
+            style={{ color: 'var(--text-primary)', whiteSpace: 'nowrap' }}
+          >
             Touseef Ahmed
           </span>
         </div>

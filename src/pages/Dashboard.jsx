@@ -88,11 +88,11 @@ export default function Dashboard() {
             {recentEmployees.map((emp) => (
               <li key={emp.id} className="flex items-center gap-3">
                 <Avatar name={emp.name} size="sm" />
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-[var(--text-primary)] truncate">
+                <div className="flex-1" style={{ minWidth: 0, overflow: 'hidden' }}>
+                  <p className="text-sm font-medium text-[var(--text-primary)]" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {emp.name}
                   </p>
-                  <p className="text-xs text-[var(--text-muted)] truncate">
+                  <p className="text-xs text-[var(--text-muted)]" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {emp.department} · {emp.role}
                   </p>
                 </div>
