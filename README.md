@@ -94,7 +94,7 @@ npm run build
 npm run preview
 ```
 
-**5. Run the linter**
+**5 Run the linter**
 
 ```bash
 npm run lint
